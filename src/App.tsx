@@ -1,10 +1,12 @@
-import {
-  useRef,
-  useState,
-  type BaseSyntheticEvent,
-  type ChangeEvent,
-} from "react";
 import "./App.css";
+import { BrowserRouter, Route, Routes } from "react-router";
+import IdeaBoardPage from "./pages/IdeaBoard";
+import PageNotFoundPage from "./pages/PageNotFound";
+import HomePage from "./pages/Home";
+import GroceryListPage from "./pages/GroceryList";
+import GuestListPage from "./pages/GuestList";
+import ColorPalettePage from "./pages/ColorPalett";
+import ReadingQuePage from "./pages/ReadingQue";
 
 /*
 Idea Board
@@ -17,80 +19,18 @@ Clear the textarea after each submission.
 */
 
 function App() {
-  const [ideasList, setIdeasList] = useState<(String | null)[]>([]);
-  const [idea, setIdea] = useState<string>("");
-
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  function openIdeaModal() {
-    const dialog = dialogRef.current;
-    dialog?.showModal();
-  }
-  function closeIdeaModal(event: BaseSyntheticEvent) {
-    event.preventDefault();
-    dialogRef.current?.close();
-  }
-
-  // onChange for textarea update the input
-  function updateText(event: BaseSyntheticEvent) {
-    setIdea(event.target.value);
-  }
-
-  // onClick of the button add the idea to the list
-  // that will be rendered.
-  function addIdea(event: BaseSyntheticEvent) {
-    event?.preventDefault();
-    setIdeasList((prevIdeasList) => {
-      if (prevIdeasList.length === 0) return [idea];
-      return [...prevIdeasList, idea];
-    });
-    // Clear the input text
-    setIdea("");
-    dialogRef.current?.close();
-  }
-  console.log(ideasList);
-  const monthNames: String[] = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "Julu",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-  ];
-  const currentDate = new Date();
   return (
-    <>
-      <header>
-        <h1>Ideas</h1>
-        <h3>
-          {monthNames[currentDate.getMonth()] + " " + currentDate.getFullYear()}
-        </h3>
-      </header>
-      <dialog ref={dialogRef}>
-        <form>
-          <textarea onChange={updateText} value={idea}></textarea>
-          <button onClick={addIdea}>Add</button>
-          <button onClick={closeIdeaModal}>Close</button>
-        </form>
-      </dialog>
-      <button className="idea-modal-open" onClick={openIdeaModal}>
-        +
-      </button>
-
-      {ideasList.map((idea, index) => {
-        return (
-          <div>
-            {index + 1}
-            {idea}
-          </div>
-        );
-      })}
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="idea-board" element={<IdeaBoardPage />} />
+        <Route path="grocery-list" element={<GroceryListPage />} />
+        <Route path="guest-list" element={<GuestListPage />} />
+        <Route path="color-palette" element={<ColorPalettePage />} />
+        <Route path="reading-que" element={<ReadingQuePage />} />
+        <Route path="*" element={<PageNotFoundPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
