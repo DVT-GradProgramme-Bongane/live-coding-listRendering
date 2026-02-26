@@ -1,7 +1,10 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import {
+  useRef,
+  useState,
+  type BaseSyntheticEvent,
+  type ChangeEvent,
+} from "react";
+import "./App.css";
 
 /*
 Idea Board
@@ -14,37 +17,81 @@ Clear the textarea after each submission.
 */
 
 function App() {
-  const [input, setInput ] = useState("");
+  const [ideasList, setIdeasList] = useState<(String | null)[]>([]);
+  const [idea, setIdea] = useState<string>("");
 
-  function handleSubmitIdea(event ){
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  function openIdeaModal() {
+    const dialog = dialogRef.current;
+    dialog?.showModal();
+  }
+  function closeIdeaModal(event: BaseSyntheticEvent) {
     event.preventDefault();
-
-    const form = event.target;
-    const formData = new FormData(form);
-
-    const formJson = Object.fromEntries(formData.entries());
-
-    
-    console.log(formJson.k);
+    dialogRef.current?.close();
   }
 
+  // onChange for textarea update the input
+  function updateText(event: BaseSyntheticEvent) {
+    setIdea(event.target.value);
+  }
+
+  // onClick of the button add the idea to the list
+  // that will be rendered.
+  function addIdea(event: BaseSyntheticEvent) {
+    event?.preventDefault();
+    setIdeasList((prevIdeasList) => {
+      if (prevIdeasList.length === 0) return [idea];
+      return [...prevIdeasList, idea];
+    });
+    // Clear the input text
+    setIdea("");
+    dialogRef.current?.close();
+  }
+  console.log(ideasList);
+  const monthNames: String[] = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "Julu",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+  const currentDate = new Date();
   return (
     <>
-
-    <form className="idea-capture-form" method="post" onSubmit={handleSubmitIdea}>
-      <textarea id="save-idea-text">
-
-      </textarea>
-      <button className="save-idea-button">
-        Save Idea
+      <header>
+        <h1>Ideas</h1>
+        <h3>
+          {monthNames[currentDate.getMonth()] + " " + currentDate.getFullYear()}
+        </h3>
+      </header>
+      <dialog ref={dialogRef}>
+        <form>
+          <textarea onChange={updateText} value={idea}></textarea>
+          <button onClick={addIdea}>Add</button>
+          <button onClick={closeIdeaModal}>Close</button>
+        </form>
+      </dialog>
+      <button className="idea-modal-open" onClick={openIdeaModal}>
+        +
       </button>
-      <ul>
 
-      </ul>
-    </form>
-      
+      {ideasList.map((idea, index) => {
+        return (
+          <div>
+            {index + 1}
+            {idea}
+          </div>
+        );
+      })}
     </>
-  )
+  );
 }
 
-export default App
+export default App;
