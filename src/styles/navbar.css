@@ -1,0 +1,42 @@
+/* navbar.css */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background-color: #051660;
+  color: white;
+}
+
+.navbar__logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.navbar__links {
+  display: flex;
+  gap: 20px;
+}
+
+/* Default link */
+.navlink {
+  text-decoration: none;
+  color: #cbd5ff;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.25s ease;
+}
+
+/* Hover state */
+.navlink:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Active route */
+.navlink--active {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.28);
+}
